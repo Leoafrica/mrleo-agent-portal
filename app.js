@@ -23,7 +23,7 @@ function openMenu(){menu.classList.add('open');menu.setAttribute('aria-hidden','
 menuToggle.addEventListener('click',openMenu);
 $('menu-close').addEventListener('click',closeMenu);
 backdrop.addEventListener('click',closeMenu);
-menu.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{showPage(button.dataset.target);const scrollTarget=button.dataset.scroll;if(scrollTarget)$(scrollTarget)?.scrollIntoView({behavior:'smooth',block:'start'});closeMenu();}));
+menu.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{showPage(button.dataset.target);closeMenu();}));
 async function signOut(){closeMenu();await client.auth.signOut();activeUserId=null;showLogin();}
 $('signout-button').addEventListener('click',signOut);
 $('menu-signout').addEventListener('click',signOut);
