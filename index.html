@@ -50,9 +50,9 @@
 <article class="stat"><span>Commission per OTP</span><strong id="earnings-rate">$0.0016666667</strong></article>
 </div><p class="footnote">Fixed conversion: ₦1,200 = $1 · Commission: ₦2 per eligible OTP.</p><h3>Recent commission history</h3><div id="commission-history" class="customer-list"><p class="muted">Open this page to view your earnings history.</p></div></section></div>
 <div id="payouts-page" class="portal-page" hidden>
-<section class="panel next-panel"><p class="eyebrow">AGENT PAYOUTS</p><h2>Withdraw your earnings</h2><p class="muted">Minimum withdrawal is $20. Submit a request for Owner review and payment.</p>
+<section class="panel next-panel"><p class="eyebrow">AGENT PAYOUTS</p><h2>Withdraw your earnings</h2><p class="muted">Minimum withdrawal is $20. All withdrawals are paid only in USDT on the BNB Smart Chain (BEP20).</p>
 <form id="payout-form"><label for="payout-amount">Amount (USD)</label><input id="payout-amount" type="number" min="20" step="0.01" placeholder="20.00" required>
-<label for="payout-details">Payout details</label><textarea id="payout-details" rows="4" maxlength="1000" placeholder="Enter your payout account or wallet details" required></textarea>
+<label for="payout-details">USDT wallet address (BEP20)</label><input id="payout-details" type="text" maxlength="42" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x…" pattern="0x[a-fA-F0-9]{40}" title="Enter a valid BEP20 wallet address" required><p class="footnote">Only USDT BEP20 is supported. Do not enter an ERC20, TRC20, or other network address.</p>
 <button class="primary" id="payout-submit" type="submit">Submit payout request</button><p id="payout-message" class="error" role="status"></p></form></section>
 <section class="panel next-panel"><h2>Payout history</h2><div id="payout-history" class="customer-list"><p class="muted">Open this page to view your requests.</p></div></section></div>
 <div id="support-page" class="portal-page" hidden>
