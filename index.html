@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172840"><meta name="description" content="MRLEO DIGITAL Agent Portal">
+<title>Agent Portal | MRLEO DIGITAL</title>
+<link rel="stylesheet" href="./styles.css?v=agent-1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
+<script defer src="./app.js?v=agent-1"></script>
+</head>
+<body>
+<main class="shell">
+<section id="login-view" class="login-wrap">
+<div class="brand-mark">M</div><p class="eyebrow">MRLEO DIGITAL</p><h1>Agent Portal</h1>
+<p class="muted">Sign in with the email address registered by the platform owner.</p>
+<form id="login-form" class="panel login-panel">
+<label for="email">Agent email</label><input id="email" type="email" autocomplete="username" placeholder="agent@example.com" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+<button class="primary" id="login-button" type="submit">Sign in securely</button>
+<p id="login-error" class="error" role="alert"></p>
+</form>
+<p class="footnote">Access is restricted to active, registered agents.</p>
+</section>
+<section id="dashboard-view" hidden>
+<header class="topbar"><div class="brand"><div class="brand-mark small">M</div><div><strong>MRLEO DIGITAL</strong><small>AGENT PORTAL</small></div></div><button id="signout-button" class="secondary compact">Sign out</button></header>
+<section class="welcome"><div><p class="eyebrow">AGENT WORKSPACE</p><h1>Welcome, <span id="agent-name">Agent</span></h1><p class="muted" id="agent-email"></p></div><span class="secure-pill">● Active agent session</span></section>
+<div id="dashboard-error" class="error banner" role="alert"></div>
+<section class="stats-grid"><article class="stat"><span>Assigned customers</span><strong id="customers-count">—</strong><small>Your customer accounts</small></article><article class="stat"><span>Assigned numbers</span><strong id="numbers-count">—</strong><small>Across your customers</small></article></section>
+<section class="panel next-panel"><div class="section-heading"><p class="eyebrow">YOUR CUSTOMERS</p><h2>Customer accounts</h2><p class="muted">Only customers assigned to your agent account are shown here.</p></div><div id="customer-list" class="customer-list"><p class="muted">Loading your customers…</p></div></section>
+<footer>MRLEO DIGITAL · Agent workspace</footer>
+</section>
+</main>
+</body></html>
