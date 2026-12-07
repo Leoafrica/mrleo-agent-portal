@@ -4,9 +4,9 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#172840"><meta name="description" content="MRLEO DIGITAL Agent Portal">
 <title>Agent Portal | MRLEO DIGITAL</title>
-<link rel="stylesheet" href="./styles.css?v=agent-3">
+<link rel="stylesheet" href="./styles.css?v=agent-4">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
-<script defer src="./app.js?v=agent-3"></script>
+<script defer src="./app.js?v=agent-4"></script>
 </head>
 <body>
 <main class="shell">
@@ -34,7 +34,17 @@
   <button class="menu-item" type="button" data-target="agent-profile"><span class="menu-icon">◎</span>Agent Profile</button>
   <div class="menu-bottom"><span class="menu-status"><i></i> Agent account active</span><button id="menu-signout" class="menu-signout" type="button">↪ Sign out</button></div>
 </aside>
-<section class="welcome" id="agent-profile"><div><p class="eyebrow">AGENT WORKSPACE</p><h1>Welcome, <span id="agent-name">Agent</span></h1><p class="muted" id="agent-email"></p></div><span class="secure-pill">● Active agent session</span></section>
+<section class="welcome"><div><p class="eyebrow">AGENT WORKSPACE</p><h1>Welcome, <span id="agent-name">Agent</span></h1><p class="muted" id="agent-email"></p></div><span class="secure-pill">● Active agent session</span></section>
+<section class="panel profile-panel" id="agent-profile">
+  <div class="section-heading"><p class="eyebrow">ACCOUNT</p><h2>Agent profile</h2><p class="muted">Manage your basic agent account information.</p></div>
+  <div class="profile-summary"><div class="profile-avatar" id="profile-avatar">A</div><div><strong id="profile-display-name">Agent</strong><span id="profile-status" class="profile-status">Active</span></div></div>
+  <form id="profile-form" class="profile-form">
+    <label for="profile-name">Full name</label><input id="profile-name" type="text" minlength="2" maxlength="80" autocomplete="name" required>
+    <label for="profile-email">Registered email</label><input id="profile-email" type="email" readonly disabled>
+    <div class="profile-actions"><button class="primary profile-save" id="profile-save" type="submit">Save profile</button><span id="profile-message" class="profile-message" role="status"></span></div>
+  </form>
+  <p class="profile-note">Your registered email and account access status are managed by the platform owner.</p>
+</section>
 <div id="dashboard-error" class="error banner" role="alert"></div>
 <section class="stats-grid"><article class="stat"><span>Assigned customers</span><strong id="customers-count">—</strong><small>Your customer accounts</small></article><article class="stat"><span>Assigned numbers</span><strong id="numbers-count">—</strong><small>Across your customers</small></article></section>
 <section class="panel next-panel" id="customer-section"><div class="section-heading"><p class="eyebrow">YOUR CUSTOMERS</p><h2>Customer accounts</h2><p class="muted">Only customers assigned to your agent account are shown here.</p></div><div id="customer-list" class="customer-list"><p class="muted">Loading your customers…</p></div></section>
