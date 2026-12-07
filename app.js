@@ -14,7 +14,17 @@ let activeUserId=null;
 async function enter(session){if(!session?.user?.id||activeUserId===session.user.id)return;activeUserId=session.user.id;showDashboard();$('login-error').textContent='';try{await loadDashboard(session);}catch(error){activeUserId=null;showLogin();$('login-error').textContent=error.message||'Unable to sign in.';if(/not registered|suspended|already linked|access/i.test(error.message||''))await client.auth.signOut();}}
 $('login-form').addEventListener('submit',async event=>{event.preventDefault();const button=$('login-button');button.disabled=true;button.textContent='Signing in…';$('login-error').textContent='';try{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim().toLowerCase(),password:$('password').value});if(error)throw error;await enter(data.session);}catch(error){$('login-error').textContent=error.message||'Sign-in failed.';}finally{button.disabled=false;button.textContent='Sign in securely';}});
 $('create-account-button').addEventListener('click',async()=>{const email=$('email').value.trim().toLowerCase(),password=$('password').value;const button=$('create-account-button');$('login-error').textContent='';if(!email||!password){$('login-error').textContent='Enter your registered agent email and choose a password first.';return;}if(password.length<8){$('login-error').textContent='Use a password with at least 8 characters.';return;}button.disabled=true;button.textContent='Creating account…';try{const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin}});if(error)throw error;if(data.session){await enter(data.session);}else{$('login-error').textContent='Account created. Check your email to confirm it, then sign in here.';}}catch(error){$('login-error').textContent=error.message||'Unable to create your account.';}finally{button.disabled=false;button.textContent='Create agent account';}});
-$('signout-button').addEventListener('click',async()=>{await client.auth.signOut();activeUserId=null;showLogin();});
+const menu=$('agent-menu'),backdrop=$('menu-backdrop'),menuToggle=$('menu-toggle');
+function closeMenu(){menu.classList.remove('open');menu.setAttribute('aria-hidden','true');backdrop.hidden=true;menuToggle.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');}
+function openMenu(){menu.classList.add('open');menu.setAttribute('aria-hidden','false');backdrop.hidden=false;menuToggle.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');}
+menuToggle.addEventListener('click',openMenu);
+$('menu-close').addEventListener('click',closeMenu);
+backdrop.addEventListener('click',closeMenu);
+menu.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{menu.querySelectorAll('.menu-item').forEach(item=>item.classList.remove('active'));button.classList.add('active');const target=$(button.dataset.target);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});closeMenu();}));
+async function signOut(){closeMenu();await client.auth.signOut();activeUserId=null;showLogin();}
+$('signout-button').addEventListener('click',signOut);
+$('menu-signout').addEventListener('click',signOut);
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
 client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session)enter(session);if(event==='SIGNED_OUT'){activeUserId=null;showLogin();}});
 client.auth.getSession().then(({data})=>data.session?enter(data.session):showLogin());
 })();
