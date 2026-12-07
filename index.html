@@ -30,6 +30,7 @@
   <p class="menu-label">MAIN</p>
   <button class="menu-item active" type="button" data-target="dashboard-page"><span class="menu-icon">⌂</span>Dashboard</button>
   <button class="menu-item" type="button" data-target="customers-page"><span class="menu-icon">♙</span>My Customers</button>
+  <button class="menu-item" type="button" data-target="support-page"><span class="menu-icon">✉</span>Support Tickets</button>
   <button class="menu-item" type="button" data-target="earnings-page"><span class="menu-icon">$</span>My Earnings</button>
   <button class="menu-item" type="button" data-target="payouts-page"><span class="menu-icon">↗</span>Payouts</button>
   <p class="menu-label account-label">ACCOUNT</p>
@@ -54,6 +55,14 @@
 <label for="payout-details">Payout details</label><textarea id="payout-details" rows="4" maxlength="1000" placeholder="Enter your payout account or wallet details" required></textarea>
 <button class="primary" id="payout-submit" type="submit">Submit payout request</button><p id="payout-message" class="error" role="status"></p></form></section>
 <section class="panel next-panel"><h2>Payout history</h2><div id="payout-history" class="customer-list"><p class="muted">Open this page to view your requests.</p></div></section></div>
+<div id="support-page" class="portal-page" hidden>
+<section class="panel next-panel"><div class="section-heading"><p class="eyebrow">CUSTOMER CARE</p><h2>Support tickets</h2><p class="muted">Reply to tickets from customers assigned to your agent account.</p></div><div id="support-ticket-list" class="customer-list"><p class="muted">Loading tickets…</p></div></section>
+<section id="support-thread-panel" class="panel next-panel" hidden>
+<div class="section-heading"><p class="eyebrow">TICKET CONVERSATION</p><h2 id="support-thread-title">Ticket</h2><p class="muted" id="support-thread-meta"></p></div>
+<div id="support-thread-messages" class="customer-list"></div>
+<div id="support-attachments" class="customer-list"></div>
+<form id="support-reply-form"><label for="support-reply">Your reply</label><textarea id="support-reply" rows="4" maxlength="5000" placeholder="Write a helpful reply…" required></textarea><div class="profile-actions"><button class="primary profile-save" type="submit" id="support-reply-submit">Send reply</button><button class="secondary" type="button" id="support-status-toggle">Close ticket</button><span id="support-reply-message" class="profile-message" role="status"></span></div></form>
+</section></div>
 <div id="profile-page" class="portal-page profile-page" hidden><section class="panel profile-panel" id="agent-profile">
   <div class="section-heading"><p class="eyebrow">ACCOUNT</p><h2>Agent profile</h2><p class="muted">Manage your basic agent account information.</p></div>
   <div class="profile-summary"><div class="profile-avatar" id="profile-avatar">A</div><div><strong id="profile-display-name">Agent</strong><span id="profile-status" class="profile-status">Active</span></div></div>
