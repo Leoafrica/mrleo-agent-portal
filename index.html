@@ -32,13 +32,13 @@
   <button class="menu-item" type="button" data-target="customers-page"><span class="menu-icon">♙</span>My Customers</button>
   <button class="menu-item" type="button" data-target="support-page"><span class="menu-icon">✉</span>Support Tickets</button>
   <button class="menu-item" type="button" data-target="earnings-page"><span class="menu-icon">$</span>My Earnings</button>
-  <button class="menu-item" type="button" data-target="payouts-page"><span class="menu-icon">↗</span>Payouts</button>
+  <button class="menu-item" type="button" data-target="payouts-page"><span class="menu-icon">↗</span>Withdraw</button>
   <p class="menu-label account-label">ACCOUNT</p>
   <button class="menu-item" type="button" data-target="profile-page"><span class="menu-icon">◎</span>Agent Profile</button>
   <div class="menu-bottom"><span class="menu-status"><i></i> Agent account active</span><button id="menu-signout" class="menu-signout" type="button">↪ Sign out</button></div>
 </aside>
 <div id="dashboard-page" class="portal-page"><section class="welcome"><div><p class="eyebrow">AGENT WORKSPACE</p><h1>Welcome, <span id="agent-name">Agent</span></h1><p class="muted" id="agent-email"></p></div><span class="secure-pill">● Active agent session</span></section>
-<section class="stats-grid"><article class="stat"><span>Assigned customers</span><strong id="customers-count">—</strong><small>Your customer accounts</small></article><article class="stat"><span>Assigned numbers</span><strong id="numbers-count">—</strong><small>Across your customers</small></article></section>
+<section class="stats-grid"><article class="stat"><span>Available balance</span><strong id="dashboard-available">$0.00</strong><small>Ready to withdraw</small></article><article class="stat"><span>Total earned</span><strong id="dashboard-earned">$0.00</strong><small>Lifetime agent commission</small></article><article class="stat"><span>Eligible OTPs</span><strong id="dashboard-otp-count">0</strong><small>Commission events recorded</small></article><article class="stat"><span>Assigned customers</span><strong id="customers-count">—</strong><small>Your customer accounts</small></article><article class="stat"><span>Assigned numbers</span><strong id="numbers-count">—</strong><small>Across your customers</small></article></section>
 <footer>MRLEO DIGITAL · Agent workspace</footer></div>
 <div id="customers-page" class="portal-page" hidden><section class="panel next-panel" id="customer-section"><div class="section-heading"><p class="eyebrow">YOUR CUSTOMERS</p><h2>Customer accounts</h2><p class="muted">Only customers assigned to your agent account are shown here.</p></div><div id="customer-list" class="customer-list"><p class="muted">Loading your customers…</p></div></section></div>
 <div id="earnings-page" class="portal-page" hidden>
@@ -50,7 +50,7 @@
 <article class="stat"><span>Commission per OTP</span><strong id="earnings-rate">$0.0016666667</strong></article>
 </div><p class="footnote">Fixed conversion: ₦1,200 = $1 · Commission: ₦2 per eligible OTP.</p><h3>Recent commission history</h3><div id="commission-history" class="customer-list"><p class="muted">Open this page to view your earnings history.</p></div></section></div>
 <div id="payouts-page" class="portal-page" hidden>
-<section class="panel next-panel"><p class="eyebrow">AGENT PAYOUTS</p><h2>Request a payout</h2><p class="muted">Minimum payout request is $20. Requests are reviewed by the Owner.</p>
+<section class="panel next-panel"><p class="eyebrow">AGENT PAYOUTS</p><h2>Withdraw your earnings</h2><p class="muted">Minimum withdrawal is $20. Submit a request for Owner review and payment.</p>
 <form id="payout-form"><label for="payout-amount">Amount (USD)</label><input id="payout-amount" type="number" min="20" step="0.01" placeholder="20.00" required>
 <label for="payout-details">Payout details</label><textarea id="payout-details" rows="4" maxlength="1000" placeholder="Enter your payout account or wallet details" required></textarea>
 <button class="primary" id="payout-submit" type="submit">Submit payout request</button><p id="payout-message" class="error" role="status"></p></form></section>
