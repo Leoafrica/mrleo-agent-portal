@@ -5,7 +5,8 @@ const API_URL=SUPABASE_URL+'/functions/v1/agent-portal-api';
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 function showLogin(){$('login-view').hidden=false;$('dashboard-view').hidden=true;}
-function showDashboard(){$('login-view').hidden=true;$('dashboard-view').hidden=false;}
+function showDashboard(){$('login-view').hidden=true;$('dashboard-view').hidden=false;showPage('dashboard-page');}
+function showPage(id){document.querySelectorAll('.portal-page').forEach(page=>page.hidden=page.id!==id);document.querySelectorAll('.menu-item').forEach(item=>item.classList.toggle('active',item.dataset.target===id));}
 function escapeText(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 async function agentAction(session,action,extra={}){const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:JSON.stringify({action,...extra})});const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw new Error(data.error||'Unable to load your agent account.');return data;}
 function renderAgentProfile(agent){const name=agent.name||'Agent';$('agent-name').textContent=name;$('agent-email').textContent=agent.email||'';$('profile-display-name').textContent=name;$('profile-avatar').textContent=name.trim().charAt(0).toUpperCase()||'A';$('profile-name').value=name;$('profile-email').value=agent.email||'';$('profile-status').textContent=(agent.status||'active')==='active'?'Active account':'Account '+(agent.status||'unknown');}
@@ -22,7 +23,7 @@ function openMenu(){menu.classList.add('open');menu.setAttribute('aria-hidden','
 menuToggle.addEventListener('click',openMenu);
 $('menu-close').addEventListener('click',closeMenu);
 backdrop.addEventListener('click',closeMenu);
-menu.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{menu.querySelectorAll('.menu-item').forEach(item=>item.classList.remove('active'));button.classList.add('active');const target=$(button.dataset.target);if(target)target.scrollIntoView({behavior:'smooth',block:'start'});closeMenu();}));
+menu.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{showPage(button.dataset.target);const scrollTarget=button.dataset.scroll;if(scrollTarget)$(scrollTarget)?.scrollIntoView({behavior:'smooth',block:'start'});closeMenu();}));
 async function signOut(){closeMenu();await client.auth.signOut();activeUserId=null;showLogin();}
 $('signout-button').addEventListener('click',signOut);
 $('menu-signout').addEventListener('click',signOut);
