@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#49311d"><meta name="description" content="MRLEO DIGITAL Agent Portal">
+<meta name="theme-color" content="#06152e"><meta name="description" content="MRLEO DIGITAL Agent Portal">
 <title>Agent Portal | MRLEO DIGITAL</title>
+<link rel="icon" type="image/svg+xml" href="./mrleo-logo.svg">
 <link rel="stylesheet" href="./styles.css?v=agent-10">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
 <script defer src="./app.js?v=agent-10"></script>
@@ -11,7 +12,7 @@
 <body>
 <main class="shell">
 <section id="login-view" class="login-wrap">
-<div class="brand-mark">M</div><p class="eyebrow">MRLEO DIGITAL</p><h1>Agent Portal</h1>
+<div class="brand-mark"><img src="./mrleo-logo.svg" alt="MRLEO DIGITAL"></div><p class="eyebrow">MRLEO DIGITAL</p><h1>Agent Portal</h1>
 <p class="muted">Use the email address registered by the platform owner.</p>
 <form id="login-form" class="panel login-panel">
 <label for="email">Agent email</label><input id="email" type="email" autocomplete="username" placeholder="agent@example.com" required>
@@ -23,10 +24,10 @@
 <p class="footnote">Only active agents registered by the owner can access this portal.</p>
 </section>
 <section id="dashboard-view" hidden>
-<header class="topbar"><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="agent-menu"><span></span><span></span><span></span></button><div class="brand"><div class="brand-mark small">M</div><div><strong>MRLEO DIGITAL</strong><small>AGENT PORTAL</small></div></div><button id="signout-button" class="secondary compact">Sign out</button></header>
+<header class="topbar"><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="agent-menu"><span></span><span></span><span></span></button><div class="brand"><div class="brand-mark small"><img src="./mrleo-logo.svg" alt="MRLEO DIGITAL"></div><div><strong>MRLEO DIGITAL</strong><small>AGENT PORTAL</small></div></div><button id="signout-button" class="secondary compact">Sign out</button></header>
 <div id="menu-backdrop" class="menu-backdrop" hidden></div>
 <aside id="agent-menu" class="agent-menu" aria-label="Agent navigation" aria-hidden="true">
-  <div class="menu-head"><div class="brand-mark small">M</div><div><strong>MRLEO DIGITAL</strong><small>AGENT MENU</small></div><button id="menu-close" class="menu-close" type="button" aria-label="Close menu">×</button></div>
+  <div class="menu-head"><div class="brand-mark small"><img src="./mrleo-logo.svg" alt="MRLEO DIGITAL"></div><div><strong>MRLEO DIGITAL</strong><small>AGENT MENU</small></div><button id="menu-close" class="menu-close" type="button" aria-label="Close menu">×</button></div>
   <p class="menu-label">MAIN</p>
   <button class="menu-item active" type="button" data-target="dashboard-page"><span class="menu-icon">⌂</span>Dashboard</button>
   <button class="menu-item" type="button" data-target="customers-page"><span class="menu-icon">♙</span>My Customers</button>
