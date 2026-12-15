@@ -153,3 +153,6 @@ footer{color:#927d60!important}
   .panel,.next-panel,.profile-panel,.management-card{border-radius:17px!important}
   .auth-card,.login-panel{border-radius:22px!important}
 }
+
+/* MRLEO DIGITAL premium monogram logo */
+.brand-mark{overflow:hidden}.brand-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
